@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; Menu | Giani Ice Cream — Since 1956</title>
+  <meta name="description" content="Explore Giani Ice Cream’s 100% vegetarian menu: Royal Rabri Faluda, Matka Kulfi, Jamun Sorbet, Stone Sundaes, Shakes, Sodas, Ice Cream Cakes, Protein Shakes & Winter Specials." />
+  <link rel="icon" type="image/png" href="assets/giani-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .page-hero-actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+    .showcase-band {
+      padding-block: clamp(2.25rem, 4.5vw, 3.25rem) clamp(1.25rem, 2.5vw, 2rem);
+      background: var(--ice);
+      border-bottom: 1px solid var(--border);
+    }
+    .showcase-head {
+      text-align: center;
+      margin-bottom: 0.75rem;
+    }
+    .showcase-head p {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .range-orb {
+      cursor: pointer;
+      padding: 0.35rem 0;
+    }
+    .range-orb:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 6px;
+      border-radius: 24px;
+    }
+    .range-orb.is-active strong {
+      color: var(--cobalt);
+    }
+    .range-orb.is-active .range-orb-img {
+      box-shadow: 0 0 0 4px var(--cobalt), 0 22px 44px rgba(9, 47, 186, 0.24);
+    }
+    .menu-section {
+      scroll-margin-top: var(--nav-h);
+    }
+    .filter-tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+      padding: 0.2rem 0.25rem 0.35rem;
+    }
+    .filter-tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .menu-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .menu-item {
+      border-radius: 16px;
+      padding: 0.5rem;
+    }
+    .menu-item:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 6px;
+    }
+    .menu-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      color: var(--ink-muted);
+    }
+    .menu-empty h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .flavour-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .flavour-veg-label {
+      display: inline-flex;
+      align-items: center;
+      color: #15803D;
+      font-weight: 700;
+    }
+    .flavour-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy);
+    }
+    .flavour-desc {
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--ink-body);
+    }
+    .flavour-specs {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.9rem;
+      margin-block: 0.25rem 0.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .flavour-serving {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    .flavour-serving strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .flavour-price {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--cobalt);
+    }
+    @media (max-width: 1080px) {
+      .filter-tabs {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body data-page="menu">
+  <div id="headerMount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow--light">100% Vegetarian &middot; Crafted Since 1956</span>
+        <h1>Scoops, Faluda &amp; Signature Delights</h1>
+        <p>Handcrafted classics from Fatehpuri alongside slow-reduced kulfis, real fruit sorbets, Italian gelatos, stone sundaes, shakes, and whey protein creations.</p>
+        <div class="page-hero-actions">
+          <button type="button" class="btn btn-white" data-open-order>Order Online</button>
+          <a href="#menuCatalog" class="btn btn-outline-light">Browse All Flavours</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-band" aria-label="Signature range showcase">
+      <div class="container showcase-head">
+        <span class="eyebrow" style="margin-bottom:0.35rem;">Explore Our Range</span>
+        <p>Tap any signature creation to filter the menu below.</p>
+      </div>
+      <div class="loop-band" style="--loop-bg: var(--ice);">
+        <div class="loop-track loop-track--slow" id="rangeLoopTrack"></div>
+      </div>
+    </section>
+
+    <section class="section-pad menu-section" id="menuCatalog" aria-label="Giani Ice Cream Menu">
+      <div class="container">
+        <div class="menu-toolbar">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter menu by category"></div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="menuSearch" placeholder="Search flavours, kulfi, shakes, cakes…" aria-label="Search menu" autocomplete="off" />
+          </div>
+
+          <div class="menu-count" id="menuCount" aria-live="polite"></div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerMount"></div>
+
+  <!-- Flavour Detail Modal -->
+  <div class="modal-backdrop" id="flavourModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="flavourModalTitle">
+    <div class="modal-box modal-box--wide">
+      <button type="button" class="modal-close" id="closeFlavourModal" aria-label="Close flavour details">&times;</button>
+      <div class="flavour-split">
+        <img id="flavourImg" src="assets/royal-faluda.jpg" alt="" />
+        <div class="flavour-split-body">
+          <div class="flavour-meta-row">
+            <span class="flavour-veg-label"><span class="veg-dot" aria-hidden="true"></span>100% Vegetarian</span>
+            <span aria-hidden="true">&middot;</span>
+            <span class="menu-item-cat" id="flavourCat" style="margin:0;"></span>
+          </div>
+          <h2 class="flavour-title" id="flavourModalTitle"></h2>
+          <p class="flavour-desc" id="flavourDesc"></p>
+          <div class="flavour-specs">
+            <div class="flavour-serving">Serving: <strong id="flavourServing"></strong></div>
+            <div class="flavour-price" id="flavourPrice"></div>
+          </div>
+          <button type="button" class="btn btn-order" id="flavourOrderBtn" data-open-order>Order on Swiggy / Zomato</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const D = window.GIANI_DATA;
+      if (!D || !Array.isArray(D.menu) || !Array.isArray(D.range)) return;
+
+      const loopTrack = document.getElementById('rangeLoopTrack');
+      const filterTabsEl = document.getElementById('filterTabs');
+      const searchInput = document.getElementById('menuSearch');
+      const menuGrid = document.getElementById('menuGrid');
+      const menuCount = document.getElementById('menuCount');
+      const catalogSection = document.getElementById('menuCatalog');
+
+      const flavourModal = document.getElementById('flavourModal');
+      const closeFlavourBtn = document.getElementById('closeFlavourModal');
+      const flavourImg = document.getElementById('flavourImg');
+      const flavourCat = document.getElementById('flavourCat');
+      const flavourTitle = document.getElementById('flavourModalTitle');
+      const flavourDesc = document.getElementById('flavourDesc');
+      const flavourServing = document.getElementById('flavourServing');
+      const flavourPrice = document.getElementById('flavourPrice');
+      const flavourOrderBtn = document.getElementById('flavourOrderBtn');
+
+      const categories = ['All', ...new Set(D.menu.map((item) => item.category))];
+      let activeCat = 'All';
+      let lastTrigger = null;
+
+      // Read initial ?cat= URL parameter
+      const urlCat = new URLSearchParams(window.location.search).get('cat');
+      if (urlCat) {
+        const matched = categories.find((c) => c.toLowerCase() === urlCat.trim().toLowerCase());
+        if (matched) activeCat = matched;
+      }
+
+      // Build continuous right-to-left looping showcase strip (duplicated twice)
+      const rangeDoubled = [...D.range, ...D.range];
+      rangeDoubled.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'range-orb';
+        btn.dataset.cat = item.cat;
+        btn.setAttribute('aria-label', `Filter menu by ${item.cat}: ${item.title}`);
+        if (idx >= D.range.length) btn.setAttribute('aria-hidden', 'true');
+        if (idx >= D.range.length) btn.tabIndex = -1;
+
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'range-orb-img';
+        const img = document.createElement('img');
+        img.src = item.img;
+        img.alt = item.title;
+        imgWrap.appendChild(img);
+
+        const title = document.createElement('strong');
+        title.textContent = item.title;
+
+        const sub = document.createElement('span');
+        sub.textContent = item.sub;
+
+        btn.appendChild(imgWrap);
+        btn.appendChild(title);
+        btn.appendChild(sub);
+
+        btn.addEventListener('click', () => {
+          selectCategory(item.cat, true);
+        });
+        loopTrack.appendChild(btn);
+      });
+
+      // Build single-row filter pills
+      const tabButtons = [];
+      categories.forEach((cat) => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'filter-tab';
+        tab.dataset.cat = cat;
+        tab.setAttribute('role', 'tab');
+        tab.textContent = cat;
+        tab.addEventListener('click', () => selectCategory(cat, false));
+        filterTabsEl.appendChild(tab);
+        tabButtons.push(tab);
+      });
+
+      function updateActiveControls() {
+        tabButtons.forEach((tab) => {
+          const isAct = tab.dataset.cat === activeCat;
+          tab.classList.toggle('is-active', isAct);
+          tab.setAttribute('aria-selected', String(isAct));
+        });
+
+        loopTrack.querySelectorAll('.range-orb').forEach((orb) => {
+          orb.classList.toggle('is-active', activeCat !== 'All' && orb.dataset.cat === activeCat);
+        });
+      }
+
+      function updateUrlParam(cat) {
+        const url = new URL(window.location.href);
+        if (cat === 'All') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      }
+
+      function selectCategory(cat, shouldScroll) {
+        activeCat = cat;
+        if (shouldScroll && searchInput.value) searchInput.value = '';
+        updateActiveControls();
+        updateUrlParam(cat);
+        renderMenu();
+        if (shouldScroll) {
+          catalogSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function openFlavourModal(item, triggerEl) {
+        lastTrigger = triggerEl || null;
+        flavourImg.src = item.img;
+        flavourImg.alt = item.name;
+        flavourCat.textContent = item.category;
+        flavourTitle.textContent = item.name;
+        flavourDesc.textContent = item.desc;
+        flavourServing.textContent = item.serving;
+        flavourPrice.textContent = `₹${item.price}`;
+
+        flavourModal.classList.add('is-open');
+        flavourModal.setAttribute('aria-hidden', 'false');
+        closeFlavourBtn.focus();
+      }
+
+      function closeFlavourModal() {
+        if (!flavourModal.classList.contains('is-open')) return;
+        flavourModal.classList.remove('is-open');
+        flavourModal.setAttribute('aria-hidden', 'true');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      closeFlavourBtn.addEventListener('click', closeFlavourModal);
+      flavourModal.addEventListener('click', (e) => {
+        if (e.target === flavourModal) closeFlavourModal();
+      });
+      // Close flavour modal when opening shared Order Online modal
+      flavourOrderBtn.addEventListener('click', () => {
+        flavourModal.classList.remove('is-open');
+        flavourModal.setAttribute('aria-hidden', 'true');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeFlavourModal();
+      });
+
+      function renderMenu() {
+        const q = searchInput.value.trim().toLowerCase();
+        const filtered = D.menu.filter((item) => {
+          const catMatch = activeCat === 'All' || item.category === activeCat;
+          if (!catMatch) return false;
+          if (!q) return true;
+          return (
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.serving.toLowerCase().includes(q)
+          );
+        });
+
+        menuGrid.innerHTML = '';
+
+        const label = filtered.length === 1 ? 'delicacy' : 'delicacies';
+        const suffix = activeCat === 'All' ? '' : ` in ${activeCat}`;
+        menuCount.innerHTML = `<span class="veg-dot" aria-hidden="true"></span><span>Showing ${filtered.length} of ${D.menu.length} ${label}${suffix} &middot; 100% Vegetarian</span>`;
+
+        if (!filtered.length) {
+          const empty = document.createElement('div');
+          empty.className = 'menu-empty';
+          const h3 = document.createElement('h3');
+          h3.textContent = 'No matching flavours found';
+          const p = document.createElement('p');
+          p.textContent = 'Try a different keyword or browse our full collection.';
+          p.style.marginBottom = '1.25rem';
+          const resetBtn = document.createElement('button');
+          resetBtn.type = 'button';
+          resetBtn.className = 'btn btn-outline btn-sm';
+          resetBtn.textContent = 'Show All Flavours';
+          resetBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            selectCategory('All', false);
+          });
+          empty.appendChild(h3);
+          empty.appendChild(p);
+          empty.appendChild(resetBtn);
+          menuGrid.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'menu-item';
+          card.setAttribute('role', 'button');
+          card.tabIndex = 0;
+          card.setAttribute('aria-label', `${item.name}, ${item.category}, ₹${item.price}. View details.`);
+
+          const orb = document.createElement('div');
+          orb.className = 'menu-item-orb';
+          const img = document.createElement('img');
+          img.src = item.img;
+          img.alt = item.name;
+            orb.appendChild(img);
+
+          const catLine = document.createElement('div');
+          catLine.className = 'menu-item-cat';
+          const dot = document.createElement('span');
+          dot.className = 'veg-dot';
+          dot.setAttribute('aria-label', '100% Vegetarian');
+          catLine.appendChild(dot);
+          catLine.appendChild(document.createTextNode(item.category));
+
+          const title = document.createElement('h3');
+          title.textContent = item.name;
+
+          const desc = document.createElement('p');
+          desc.textContent = item.desc;
+
+          const price = document.createElement('div');
+          price.className = 'menu-item-price';
+          price.textContent = `₹${item.price}`;
+
+          card.appendChild(orb);
+          card.appendChild(catLine);
+          card.appendChild(title);
+          card.appendChild(desc);
+          card.appendChild(price);
+
+          card.addEventListener('click', () => openFlavourModal(item, card));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openFlavourModal(item, card);
+            }
+          });
+
+          menuGrid.appendChild(card);
+        });
+      }
+
+      searchInput.addEventListener('input', renderMenu);
+
+      updateActiveControls();
+      renderMenu();
+    })();
+  </script>
+</body>
+</html>

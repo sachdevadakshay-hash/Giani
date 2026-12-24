@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Legacy Since 1956 | Giani Ice Cream</title>
+  <meta name="description" content="Explore the story of Giani Ice Cream from Fatehpuri, Chandni Chowk in 1956 to 150+ parlours across India — an interactive six-chapter chronicle." />
+  <link rel="icon" type="image/png" href="assets/giani-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .legacy-main {
+      padding-top: var(--nav-h);
+      background: var(--white);
+    }
+    .story-shell {
+      padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(3rem, 5.5vw, 4.75rem);
+    }
+    .story-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+    .story-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+    .story-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .story-progress {
+      margin-bottom: 0.55rem;
+    }
+    .story-bar {
+      position: relative;
+      height: 4px;
+      padding: 0;
+      border: 0;
+    }
+    .story-bar:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 4px;
+    }
+    .story-years {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.55rem;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+    .story-year-tick {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: left;
+      padding: 0.2rem 0;
+      transition: color var(--t);
+    }
+    .story-year-tick:hover,
+    .story-year-tick.is-active {
+      color: var(--cobalt);
+    }
+    .story-copy {
+      display: flex;
+      flex-direction: column;
+    }
+    .story-text strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .story-meta.has-credit {
+      margin-bottom: 0.65rem;
+    }
+    .story-credit {
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin-bottom: 1.75rem;
+    }
+    .story-credit strong {
+      color: var(--navy);
+      font-weight: 700;
+    }
+    .story-nav-btn:focus-visible,
+    .story-dot:focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+    .story-cta {
+      margin-top: clamp(3rem, 5vw, 4.25rem);
+      padding-top: clamp(1.75rem, 3vw, 2.5rem);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .story-cta-copy p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+    .story-cta-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+    .story-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 680px) {
+      .story-hint {
+        display: none;
+      }
+      .story-years {
+        gap: 0.25rem;
+      }
+      .story-year-tick {
+        font-size: 0.68rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body data-page="legacy">
+  <div id="headerMount"></div>
+
+  <main class="legacy-main">
+    <section class="story-shell" aria-label="Giani Ice Cream Legacy Slideshow" id="storyShell">
+      <div class="container">
+        <div class="story-header-row">
+          <span class="story-kicker">Our Heritage &middot; 1956 to Today</span>
+          <span class="story-hint" aria-hidden="true">Use &larr; &rarr; keys or swipe</span>
+        </div>
+
+        <div class="story-progress" id="storyProgress" role="tablist" aria-label="Legacy eras"></div>
+        <div class="story-years" id="storyYears" aria-hidden="true"></div>
+
+        <div class="story-stage" id="storyStage" aria-live="polite">
+          <div class="story-visual" id="storyVisual">
+            <img id="storyImg" src="assets/royal-faluda.jpg" alt="Giani-di-Hatti Royal Rabri-Faluda, 1956" />
+          </div>
+
+          <div class="story-copy">
+            <div id="storyCopyInner">
+              <div class="story-index" id="storyIndex">Chapter 01 of 06</div>
+              <h1 class="story-year" id="storyYear">1956</h1>
+              <h2 class="story-heading" id="storyHeading">Giani-di-Hatti Opens at Fatehpuri</h2>
+              <p class="story-text" id="storyText">Loading our legacy…</p>
+              <div class="story-meta" id="storyMeta"></div>
+              <p class="story-credit" id="storyCredit" hidden>
+                Leadership carried forward by <strong>Shri Taranjit Singh</strong>, son of <strong>S. Gurbachan Singh</strong>.
+              </p>
+            </div>
+
+            <div class="story-controls">
+              <button type="button" class="story-nav-btn" id="storyPrev" aria-label="Previous chapter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <button type="button" class="story-nav-btn" id="storyNext" aria-label="Next chapter">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+              <div class="story-dots" id="storyDots" role="tablist" aria-label="Select chapter"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-cta">
+          <div class="story-cta-copy">
+            <div class="story-cta-title">Taste seven decades of craft</div>
+            <p>From Fatehpuri’s classic rabri-faluda to 150+ neighbourhood franchises across India.</p>
+          </div>
+          <div class="story-cta-actions">
+            <a href="menu.html" class="btn btn-primary">Explore the Menu</a>
+            <a href="franchise.html" class="btn btn-outline">Partner With Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footerMount"></div>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const slides = (window.GIANI_DATA && window.GIANI_DATA.legacy) || [];
+      if (!slides.length) return;
+
+      const progressEl = document.getElementById('storyProgress');
+      const yearsEl = document.getElementById('storyYears');
+      const dotsEl = document.getElementById('storyDots');
+      const stageEl = document.getElementById('storyStage');
+      const visualEl = document.getElementById('storyVisual');
+      const imgEl = document.getElementById('storyImg');
+      const copyInnerEl = document.getElementById('storyCopyInner');
+      const indexEl = document.getElementById('storyIndex');
+      const yearEl = document.getElementById('storyYear');
+      const headingEl = document.getElementById('storyHeading');
+      const textEl = document.getElementById('storyText');
+      const metaEl = document.getElementById('storyMeta');
+      const creditEl = document.getElementById('storyCredit');
+      const prevBtn = document.getElementById('storyPrev');
+      const nextBtn = document.getElementById('storyNext');
+
+      // Preload era imagery for smooth transitions
+      slides.forEach((s) => {
+        const pre = new Image();
+        pre.src = s.img;
+      });
+
+      // Build clickable progress bars, year ticks, and dots
+      const bars = [];
+      const ticks = [];
+      const dots = [];
+
+      slides.forEach((s, i) => {
+        const bar = document.createElement('button');
+        bar.type = 'button';
+        bar.className = 'story-bar';
+        bar.setAttribute('role', 'tab');
+        bar.setAttribute('aria-label', `${s.year} — ${s.title}`);
+        bar.setAttribute('title', `${s.year}: ${s.title}`);
+        const fill = document.createElement('span');
+        fill.className = 'story-bar-fill';
+        bar.appendChild(fill);
+        bar.addEventListener('click', () => goTo(i));
+        progressEl.appendChild(bar);
+        bars.push(bar);
+
+        const tick = document.createElement('button');
+        tick.type = 'button';
+        tick.className = 'story-year-tick';
+        tick.textContent = s.year;
+        tick.tabIndex = -1;
+        tick.addEventListener('click', () => goTo(i));
+        yearsEl.appendChild(tick);
+        ticks.push(tick);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'story-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Go to chapter ${i + 1}: ${s.year}`);
+        dot.addEventListener('click', () => goTo(i));
+        dotsEl.appendChild(dot);
+        dots.push(dot);
+      });
+
+      let current = 0;
+
+      function restartFade(el) {
+        el.classList.remove('story-fade');
+        void el.offsetWidth;
+        el.classList.add('story-fade');
+      }
+
+      function setHighlightedText(el, rawText, terms) {
+        el.textContent = '';
+        if (!terms || !terms.length) {
+          el.textContent = rawText;
+          return;
+        }
+        const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        const re = new RegExp(`(${escaped.join('|')})`, 'g');
+        rawText.split(re).forEach((part) => {
+          if (!part) return;
+          if (terms.includes(part)) {
+            const strong = document.createElement('strong');
+            strong.textContent = part;
+            el.appendChild(strong);
+          } else {
+            el.appendChild(document.createTextNode(part));
+          }
+        });
+      }
+
+      function render(idx, animate) {
+        const s = slides[idx];
+        const is2007 = s.year === '2007';
+
+        indexEl.textContent = s.chapter;
+        yearEl.textContent = s.year;
+        headingEl.textContent = s.title;
+        if (is2007) {
+          setHighlightedText(textEl, s.text, ['S. Gurbachan Singh', 'Shri Taranjit Singh']);
+        } else {
+          textEl.textContent = s.text;
+        }
+        metaEl.textContent = s.meta;
+        metaEl.classList.toggle('has-credit', is2007);
+        creditEl.hidden = !is2007;
+
+        imgEl.src = s.img;
+        imgEl.alt = `${s.year} — ${s.title}`;
+
+        bars.forEach((bar, i) => {
+          bar.classList.toggle('is-done', i < idx);
+          bar.classList.toggle('is-active', i === idx);
+          bar.setAttribute('aria-selected', String(i === idx));
+        });
+
+        ticks.forEach((tick, i) => {
+          tick.classList.toggle('is-active', i === idx);
+        });
+
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === idx);
+          dot.setAttribute('aria-selected', String(i === idx));
+        });
+
+        if (animate) {
+          restartFade(visualEl);
+          restartFade(copyInnerEl);
+        }
+      }
+
+      function goTo(idx) {
+        const next = ((idx % slides.length) + slides.length) % slides.length;
+        if (next === current) return;
+        current = next;
+        render(current, true);
+      }
+
+      prevBtn.addEventListener('click', () => goTo(current - 1));
+      nextBtn.addEventListener('click', () => goTo(current + 1));
+
+      // Keyboard navigation (ArrowLeft / ArrowRight)
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        const orderModal = document.getElementById('orderModal');
+        if (orderModal && orderModal.classList.contains('is-open')) return;
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goTo(current + 1);
+        }
+      });
+
+      // Touch swipe support on the story stage
+      let touchStartX = 0;
+      let touchStartY = 0;
+      stageEl.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      stageEl.addEventListener(
+        'touchend',
+        (e) => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) goTo(current + 1);
+            else goTo(current - 1);
+          }
+        },
+        { passive: true }
+      );
+
+      // Initial render (supports optional hash like #1970 or #2007)
+      const hashVal = decodeURIComponent(window.location.hash.replace('#', '')).trim().toLowerCase();
+      if (hashVal) {
+        const matchIdx = slides.findIndex((s) => s.year.toLowerCase() === hashVal);
+        if (matchIdx >= 0) current = matchIdx;
+      }
+      render(current, false);
+    })();
+  </script>
+</body>
+</html>

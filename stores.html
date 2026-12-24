@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stores Network — Giani Ice Cream (Since 1956)</title>
+  <meta name="description" content="Explore Giani Ice Cream's network of 150+ stores across 20 states &amp; union territories and 55+ cities in India. Filter by region, search your city, or view the India map." />
+  <link rel="icon" type="image/png" href="assets/giani-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .stores-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stores-controls-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .stores-controls .search-box {
+      width: min(300px, 100%);
+    }
+
+    .stores-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stores-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stores-empty h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    .store-region {
+      display: inline-block;
+      margin-left: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      vertical-align: middle;
+    }
+
+    .map-modal-box {
+      width: min(680px, 100%);
+      padding: 1.5rem 1.5rem 1.75rem;
+      text-align: center;
+    }
+
+    .map-modal-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-inline: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .map-modal-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .map-modal-head p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .map-modal-frame {
+      background: var(--ice);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem;
+      overflow: hidden;
+    }
+
+    .map-modal-frame img {
+      width: auto;
+      max-width: 100%;
+      max-height: 68vh;
+      margin-inline: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .stores-cta-band {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .stores-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .stores-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .stores-controls .filter-tabs {
+        justify-content: flex-start;
+      }
+
+      .stores-controls-right {
+        width: 100%;
+      }
+
+      .stores-controls .search-box {
+        flex: 1 1 220px;
+        width: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .stores-controls-right {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .stores-controls .search-box {
+        width: 100%;
+      }
+
+      .stores-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+      }
+
+      .map-modal-box {
+        padding: 1.25rem 1rem 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body data-page="stores">
+  <div id="headerMount"></div>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow eyebrow--light">Since 1956 · Nationwide</span>
+        <h1>Find a Giani Store</h1>
+        <p>From our original Chandni Chowk roots to over 150 active stores across 20 states and union territories, your favourite scoop is never far away.</p>
+        <div style="margin-top: 1.85rem; display: flex; flex-wrap: wrap; gap: 0.85rem;">
+          <button type="button" class="btn btn-white" data-open-order>Order Online</button>
+          <button type="button" class="btn btn-outline-light" id="heroMapBtn">View India Map</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Strip & Directory -->
+    <section class="section-pad">
+      <div class="container">
+        <!-- Animated KPI Counters -->
+        <div class="kpi-strip" aria-label="Store Network Statistics">
+          <div class="kpi-item">
+            <span class="kpi-num" data-count="150" data-suffix="+">0+</span>
+            <span class="kpi-label">Stores Nationwide</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-num" data-count="20" data-suffix="">0</span>
+            <span class="kpi-label">States &amp; UTs</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-num" data-count="55" data-suffix="+">0+</span>
+            <span class="kpi-label">Cities Served</span>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-num" data-count="26" data-suffix="">0</span>
+            <span class="kpi-label">Delhi Stores</span>
+          </div>
+        </div>
+
+        <!-- Clean Filter Pills, Search & Map Button -->
+        <div class="stores-controls">
+          <div class="filter-tabs" role="tablist" aria-label="Filter stores by region" id="regionTabs">
+            <button type="button" class="filter-tab is-active" data-region="All" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-region="North" role="tab" aria-selected="false">North</button>
+            <button type="button" class="filter-tab" data-region="West" role="tab" aria-selected="false">West</button>
+            <button type="button" class="filter-tab" data-region="East" role="tab" aria-selected="false">East</button>
+            <button type="button" class="filter-tab" data-region="South" role="tab" aria-selected="false">South</button>
+          </div>
+
+          <div class="stores-controls-right">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="storeSearch" class="sr-only">Search city or state</label>
+              <input type="search" id="storeSearch" placeholder="Search city or state…" autocomplete="off" />
+            </div>
+
+            <button type="button" class="btn btn-outline btn-sm" id="openMapBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                <line x1="8" y1="2" x2="8" y2="18"></line>
+                <line x1="16" y1="6" x2="16" y2="22"></line>
+              </svg>
+              View India Map
+            </button>
+          </div>
+        </div>
+
+        <div class="stores-meta">
+          <span id="storesSummary">Loading store directory…</span>
+          <span>100% Vegetarian Stores</span>
+        </div>
+
+        <!-- Clean 2-Column Hairline Store Directory -->
+        <div class="stores-list" id="storesList" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Spacious Footer Lead Band -->
+    <section class="section-pad bg-ice" style="border-top: 1px solid var(--border);">
+      <div class="container stores-cta-band">
+        <div>
+          <span class="eyebrow">Bring Giani Home</span>
+          <h2 class="section-title" style="font-size: clamp(1.75rem, 3.2vw, 2.4rem);">Craving a scoop right now?</h2>
+          <p class="section-lead" style="margin-top: 0.4rem;">Order directly from your nearest Giani outlet on Zomato or Swiggy, or bring the legacy to your neighbourhood.</p>
+        </div>
+        <div class="stores-cta-actions">
+          <button type="button" class="btn btn-order" data-open-order>Order Online</button>
+          <a href="franchise.html" class="btn btn-outline">Open a Franchise</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- India Network Map Modal -->
+  <div class="modal-backdrop" id="mapModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+    <div class="modal-box map-modal-box">
+      <button type="button" class="modal-close" id="closeMapModal" aria-label="Close India Map">&times;</button>
+      <div class="map-modal-head">
+        <h2 id="mapModalTitle">Giani Store Network — India</h2>
+        <p>150+ active stores across 20 states &amp; union territories</p>
+      </div>
+      <div class="map-modal-frame">
+        <img src="assets/network-map-ref.jpg" alt="Giani Ice Cream India store network map showing stores across 20 states and union territories" width="1120" height="1400" />
+      </div>
+    </div>
+  </div>
+
+  <div id="footerMount"></div>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const stores = (window.GIANI_DATA && window.GIANI_DATA.stores) || [];
+      const listEl = document.getElementById('storesList');
+      const summaryEl = document.getElementById('storesSummary');
+      const searchEl = document.getElementById('storeSearch');
+      const tabsEl = document.getElementById('regionTabs');
+
+      let activeRegion = 'All';
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        }[ch]));
+      }
+
+      // Smooth, readable ease-out KPI count-up on page entry (3.2s each, staggered 120ms)
+      function animateCounters() {
+        const counters = document.querySelectorAll('.kpi-num[data-count]');
+        if (!counters.length) return;
+
+        const duration = 3200;
+        const stagger = 120;
+        const items = Array.from(counters, (el, index) => {
+          const target = Number(el.dataset.count) || 0;
+          const suffix = el.dataset.suffix || '';
+          el.textContent = `0${suffix}`;
+          return { el, target, suffix, delay: index * stagger };
+        });
+
+        const start = performance.now();
+
+        function tick(now) {
+          const elapsed = now - start;
+          let allDone = true;
+
+          items.forEach(({ el, target, suffix, delay }) => {
+            const localElapsed = elapsed - delay;
+            if (localElapsed <= 0) {
+              el.textContent = `0${suffix}`;
+              allDone = false;
+              return;
+            }
+            const progress = Math.min(1, localElapsed / duration);
+            const eased = 1 - Math.pow(1 - progress, 2.2);
+            const current = progress >= 1 ? target : Math.round(target * eased);
+            el.textContent = `${current}${suffix}`;
+            if (progress < 1) {
+              allDone = false;
+            } else {
+              const tile = el.closest('.kpi-item');
+              if (tile) tile.classList.add('is-done');
+            }
+          });
+
+          if (!allDone) {
+            requestAnimationFrame(tick);
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function renderStores() {
+        const query = searchEl.value.trim().toLowerCase();
+
+        const filtered = stores.filter((item) => {
+          const matchesRegion = activeRegion === 'All' || item.region === activeRegion;
+          if (!matchesRegion) return false;
+          if (!query) return true;
+          return (
+            item.state.toLowerCase().includes(query) ||
+            item.cities.toLowerCase().includes(query) ||
+            item.region.toLowerCase().includes(query)
+          );
+        });
+
+        const stateLabel = filtered.length === 1 ? 'state / UT' : 'states & UTs';
+        const regionNote = activeRegion === 'All' ? 'across India' : `in ${activeRegion} India`;
+        summaryEl.textContent = `Showing ${filtered.length} ${stateLabel} ${regionNote}`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `
+            <div class="stores-empty">
+              <h3>No matching stores found</h3>
+              <p>Try searching another city or state, or switch back to <strong>All</strong> regions.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((item) => {
+            const badgeText = `${item.count} ${item.count === 1 ? 'Store' : 'Stores'}`;
+            return `
+              <article class="store-row">
+                <h3>${escapeHtml(item.state)}<span class="store-region">${escapeHtml(item.region)}</span></h3>
+                <span class="store-badge">${badgeText}</span>
+                <p>${escapeHtml(item.cities)}</p>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      tabsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-tab[data-region]');
+        if (!btn) return;
+        activeRegion = btn.dataset.region;
+        tabsEl.querySelectorAll('.filter-tab').forEach((t) => {
+          const selected = t === btn;
+          t.classList.toggle('is-active', selected);
+          t.setAttribute('aria-selected', String(selected));
+        });
+        renderStores();
+      });
+
+      searchEl.addEventListener('input', renderStores);
+
+      // India Map Modal
+      const mapModal = document.getElementById('mapModal');
+      const openMap = () => {
+        mapModal.classList.add('is-open');
+        mapModal.setAttribute('aria-hidden', 'false');
+      };
+      const closeMap = () => {
+        mapModal.classList.remove('is-open');
+        mapModal.setAttribute('aria-hidden', 'true');
+      };
+
+      document.getElementById('openMapBtn').addEventListener('click', openMap);
+      document.getElementById('heroMapBtn').addEventListener('click', openMap);
+      document.getElementById('closeMapModal').addEventListener('click', closeMap);
+      mapModal.addEventListener('click', (e) => {
+        if (e.target === mapModal) closeMap();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mapModal.classList.contains('is-open')) {
+          closeMap();
+        }
+      });
+
+      // Initialize immediately on page entry
+      renderStores();
+      animateCounters();
+    })();
+  </script>
+</body>
+</html>
